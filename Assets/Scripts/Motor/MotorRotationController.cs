@@ -9,7 +9,12 @@ namespace WegInside
         public float Speed { get; private set; } = .48f;
         public float Angle { get; private set; }
 
-        public void SetSpeed(float amount) => Speed = Mathf.Clamp01(amount);
+        internal void Configure(float rate) => degreesPerSecond = rate;
+
+        public void SetSpeed(float amount)
+        {
+            if (float.IsFinite(amount)) Speed = Mathf.Clamp01(amount);
+        }
 
         public void Advance(IReadOnlyList<MotorPart> parts, float delta)
         {

@@ -63,6 +63,8 @@ namespace WegInside.EditorTools
             Reference(controller,"orbit",orbit);
             Reference(systems.GetComponent<XRayController>(),"transparentHousing",Transparent);
             Reference(systems.GetComponent<PartHighlightController>(),"highlightMaterial",Highlight);
+            var catalog = AssetDatabase.LoadAssetAtPath<MotorCatalog>(MotorCatalogGenerator.CatalogPath);
+            if (catalog) MotorCatalogGenerator.AttachCatalog(controller,catalog);
 
             var settings = SetupPanel();
             var uiObject = new GameObject("Interface WEG Inside");

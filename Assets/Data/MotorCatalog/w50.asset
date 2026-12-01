@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccc3c2e446dec404f9910300fd3e7a58, type: 3}
+  m_Name: w50
+  m_EditorClassIdentifier: WegInside.Runtime::WegInside.MotorDefinition
+  id: w50
+  displayName: WEG W50
+  productLine: W50
+  category: "Indu\xE7\xE3o trif\xE1sica \xB7 IC411"
+  description: "Motor trif\xE1sico industrial para condi\xE7\xF5es severas. Na montagem horizontal B3D, as nervuras e a base de ferro fundido favorecem a rigidez. O ventilador externo conduz o ar pelas aletas e pelos defletores dianteiros."
+  technicalFeatures: "B3D horizontal, IC411, carca\xE7a FC-200, pintura inspirada em RAL 5009, rolamentos de esferas e sensores Pt100."
+  educationalNote: "Modelo did\xE1tico. A circula\xE7\xE3o interna ocorre pelo rotor e pelos dutos da carca\xE7a. A velocidade \xE9 ilustrativa."
+  prefab: {fileID: 1937092933662214080, guid: 266ec3060087eb24d94ce9a5fb104fe6, type: 3}
+  placement: {x: 0, y: 1.56, z: 0}
+  homeAngles: {x: 145, y: 23}
+  zoomLimits: {x: 0.37, y: 2.24}
+  explosionTime: 1.56
+  explodedYaw: -22
+  rotationRate: 207
+  xRayOpacity: 0.16
+  rotorOccluders:
+  - stator
+  - windings
+  references:
+  - https://static.weg.net/medias/downloadcenter/h76/h21/WEG-w50-motor-eletrico-trifasico-50044136-brochure-portuguese-web.pdf
+  - https://static.weg.net/medias/downloadcenter/h55/hd2/WEG-w50-motor-eletrico-trifasico-50043899-brochure-portuguese-web.pdf

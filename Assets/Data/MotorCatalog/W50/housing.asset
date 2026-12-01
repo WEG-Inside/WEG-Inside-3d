@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c387e7e8f68de2438a66ede009c7731, type: 3}
+  m_Name: housing
+  m_EditorClassIdentifier: WegInside.Runtime::WegInside.MotorPartData
+  id: housing
+  group: "Carca\xE7a"
+  title: "Carca\xE7a de ferro fundido"
+  category: "Estrutura e refrigera\xE7\xE3o"
+  description: "Carca\xE7a robusta do W50 B3D, com an\xE9is de registro e regi\xF5es refor\xE7adas para montagem horizontal."
+  function: "Protege, apoia e mant\xE9m alinhado o conjunto eletromec\xE2nico."
+  importance: "A rigidez do ferro fundido reduz a deforma\xE7\xE3o e a vibra\xE7\xE3o sob carga."

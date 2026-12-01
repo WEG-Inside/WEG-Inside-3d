@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c387e7e8f68de2438a66ede009c7731, type: 3}
+  m_Name: mounting-base
+  m_EditorClassIdentifier: WegInside.Runtime::WegInside.MotorPartData
+  id: mounting-base
+  group: Base estrutural
+  title: "Base de fixa\xE7\xE3o refor\xE7ada"
+  category: Estrutura
+  description: "P\xE9s e travessas da carca\xE7a horizontal B3D. As aberturas laterais mostram a constru\xE7\xE3o nervurada da fundi\xE7\xE3o."
+  function: "Sustenta o motor e permite fix\xE1-lo e alinh\xE1-lo \xE0 m\xE1quina acionada."
+  importance: "A base transmite esfor\xE7os ao apoio e limita deslocamentos em opera\xE7\xE3o."

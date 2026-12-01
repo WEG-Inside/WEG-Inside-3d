@@ -7,7 +7,7 @@ namespace WegInside
         [SerializeField] LayerMask selectableLayers = ~0;
         readonly RaycastHit[] hits = new RaycastHit[96];
 
-        public MotorPart Pick(Ray ray, bool preferInterior)
+        public MotorPart Pick(Ray ray, bool preferInterior, Transform root = null)
         {
             int count = Physics.RaycastNonAlloc(ray,hits,100f,selectableLayers,QueryTriggerInteraction.Ignore);
             MotorPart nearest = null, interior = null;
@@ -16,7 +16,7 @@ namespace WegInside
             {
                 var hit = hits[i];
                 var part = hit.collider.GetComponentInParent<MotorPart>();
-                if (!part || !part.Data || !part.IsVisible) continue;
+                if (!part || !part.Data || !part.IsVisible || (root && !part.transform.IsChildOf(root))) continue;
                 if (hit.distance < nearestDistance)
                 {
                     nearestDistance = hit.distance;
