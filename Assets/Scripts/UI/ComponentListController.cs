@@ -1,10 +1,13 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
 namespace WegInside
 {
-    sealed class ComponentListController
+    sealed class ComponentListController : IDisposable
     {
+        readonly VisualElement host;
+        readonly List<(Button Button, Action Callback)> callbacks = new();
         readonly Dictionary<MotorPart, Button> rows = new();
         readonly Dictionary<MotorPart, Button> groupRows = new();
         readonly Dictionary<MotorPart, VisualElement> groupContents = new();
@@ -12,6 +15,7 @@ namespace WegInside
 
         public ComponentListController(VisualElement host, MotorController motor)
         {
+            this.host = host;
             var groups = new Dictionary<string,List<MotorPart>>();
             foreach (var part in motor.Parts)
             {
@@ -31,13 +35,11 @@ namespace WegInside
                     continue;
                 }
                 var members = group.Value;
-                var groupButton = new Button(() =>
+                var groupButton = AddButton(host,group.Key+"   +",() =>
                 {
                     MotorPart next = motor.Selected && members.Contains(motor.Selected) ? null : members[0];
                     motor.Select(next);
-                }) { text = group.Key+"   +" };
-                groupButton.AddToClassList("component");
-                host.Add(groupButton);
+                });
                 var itemHost = new VisualElement();
                 itemHost.AddToClassList("subcomponents");
                 host.Add(itemHost);
@@ -53,11 +55,25 @@ namespace WegInside
 
         void AddPart(VisualElement host, MotorController motor, MotorPart part, bool nested)
         {
-            var button = new Button(() => motor.Select(part)) { text = part.Data.Title, name = "part-"+part.Data.Id };
-            button.AddToClassList("component");
+            var button = AddButton(host,part.Data.Title,() => motor.Select(part));
+            button.name = "part-"+part.Data.Id;
             if (nested) button.AddToClassList("subcomponent");
             rows.Add(part,button);
-            host.Add(button);
+        }
+
+        Button AddButton(VisualElement parent, string title, Action callback)
+        {
+            var button = new Button(callback) { text = title };
+            button.AddToClassList("component");
+            parent.Add(button);
+            callbacks.Add((button,callback));
+            return button;
+        }
+
+        public void Dispose()
+        {
+            foreach (var (button,callback) in callbacks) button.clicked -= callback;
+            host.Clear();
         }
 
         public void Render(MotorPart selected)

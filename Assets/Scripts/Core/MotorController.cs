@@ -29,6 +29,7 @@ namespace WegInside
         public string Notice { get; private set; }
         public bool IsReady => ready;
         public bool HasOperated { get; private set; }
+        public MotorCatalogController Catalog { get; private set; }
         public event Action Changed;
 
         void Awake()
@@ -45,18 +46,59 @@ namespace WegInside
                 enabled = false;
                 return;
             }
-            parts = motorRoot.GetComponentsInChildren<MotorPart>(true);
-            ready = parts.Length > 0;
-            foreach (var part in parts)
-            {
-                if (!part.Initialize()) ready = false;
-                if (part.Data && part.Data.Id == "terminal-box") terminalBox = part;
-            }
+            ready = TryReadParts(motorRoot,out parts,out terminalBox);
             if (!ready)
             {
                 Debug.LogError("WEG Inside: o motor precisa de peças com dados, malhas e colisores.",this);
                 enabled = false;
+                return;
             }
+            Catalog = GetComponent<MotorCatalogController>();
+            if (Catalog)
+            {
+                Catalog.Initialize(this,motorRoot);
+                Configure(Catalog.ActiveDefinition);
+            }
+        }
+
+        static bool TryReadParts(Transform root, out MotorPart[] found, out MotorPart terminal)
+        {
+            found = root.GetComponentsInChildren<MotorPart>(true);
+            terminal = null;
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var part in found)
+            {
+                if (!part.Initialize() || !ids.Add(part.Data.Id)) return false;
+                if (part.Data.Id == "terminal-box") terminal = part;
+            }
+            return found.Length > 0;
+        }
+
+        internal bool TryReplace(Transform root, MotorDefinition definition)
+        {
+            if (!TryReadParts(root,out var nextParts,out var nextTerminal)) return false;
+            ResetModel();
+            motorRoot.gameObject.SetActive(false);
+            motorRoot = root;
+            parts = nextParts;
+            terminalBox = nextTerminal;
+            Configure(definition);
+            return true;
+        }
+
+        void Configure(MotorDefinition definition)
+        {
+            if (!definition) return;
+            orbit.Configure(definition);
+            exploded.Configure(definition.ExplosionTime);
+            rotation.Configure(definition.RotationRate);
+            xray.Configure(definition);
+        }
+
+        internal void FinishReplacement()
+        {
+            orbit.RestoreView();
+            Physics.SyncTransforms();
         }
 
         void Update()
@@ -94,12 +136,12 @@ namespace WegInside
         {
             if (!ready) return null;
             Physics.SyncTransforms();
-            return selection.Pick(ray,State.XRay && !State.Isolated);
+            return selection.Pick(ray,State.XRay && !State.Isolated,motorRoot);
         }
 
         public void Select(MotorPart part)
         {
-            if (!ready || (part && Array.IndexOf(parts,part) < 0)) return;
+            if (!ready || (!ReferenceEquals(part,null) && (!part || Array.IndexOf(parts,part) < 0))) return;
             Selected = part;
             if (!Selected && State.Isolated)
             {
@@ -118,14 +160,24 @@ namespace WegInside
         {
             if (!ready || !Selected) return;
             State.SetIsolation(!State.Isolated);
-            if (State.Isolated) orbit.Focus(Selected);
+            if (State.Isolated) FocusSelection();
             else orbit.FrameMotor();
             RefreshAppearance();
         }
 
         public void FocusSelection()
         {
-            if (Selected && Selected.IsVisible) orbit.Focus(Selected);
+            if (!Selected || !Selected.IsVisible) return;
+            if (State.Isolated)
+            {
+                foreach (var part in parts)
+                {
+                    if (part == Selected || !part.IsInIsolationOf(Selected)) continue;
+                    orbit.FrameMotor();
+                    return;
+                }
+            }
+            orbit.Focus(Selected);
         }
 
         public void SetSeparation(float value, bool immediate = false)
@@ -151,7 +203,7 @@ namespace WegInside
 
         public void SetOpacity(float opacity)
         {
-            if (!ready) return;
+            if (!ready || !float.IsFinite(opacity)) return;
             xray.SetOpacity(opacity);
             RefreshAppearance();
         }
@@ -187,7 +239,7 @@ namespace WegInside
 
         public void SetSpeed(float speed)
         {
-            if (!ready) return;
+            if (!ready || !float.IsFinite(speed)) return;
             rotation.SetSpeed(speed);
             Changed?.Invoke();
         }
@@ -204,6 +256,13 @@ namespace WegInside
         public void Restore()
         {
             if (!ready) return;
+            ResetModel();
+            orbit.RestoreView();
+            Changed?.Invoke();
+        }
+
+        void ResetModel()
+        {
             State.Reset();
             HasOperated = false;
             Selected = null;
@@ -213,18 +272,22 @@ namespace WegInside
             rotation.ResetRotation(parts);
             exploded.Apply(parts,0);
             if (terminalBox) terminalBox.SetCoverOpening(0,1f);
-            orbit.RestoreView();
-            RefreshAppearance();
+            ApplyAppearance();
         }
 
         void RefreshAppearance()
+        {
+            ApplyAppearance();
+            Changed?.Invoke();
+        }
+
+        void ApplyAppearance()
         {
             foreach (var part in parts)
             {
                 isolation.Apply(part,Selected,State,xray);
                 highlight.Apply(part,Selected,State,xray);
             }
-            Changed?.Invoke();
         }
     }
 }

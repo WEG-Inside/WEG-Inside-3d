@@ -20,6 +20,7 @@ namespace WegInside
 
         public bool RequestSeparation(float target, bool immediate = false)
         {
+            if (!float.IsFinite(target)) return false;
             target = Mathf.Clamp01(target);
             if (Target == target && (!immediate || Separation == target)) return false;
             Target = target;
@@ -30,6 +31,7 @@ namespace WegInside
 
         public bool Advance(float delta)
         {
+            if (!float.IsFinite(delta)) return false;
             float next = Mathf.MoveTowards(Separation,Target,Mathf.Max(0,delta));
             if (next == Separation) return false;
             Separation = next;

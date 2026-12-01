@@ -13,8 +13,8 @@
                     <ui:Label text="Por dentro das máquinas" class="subtitle"/>
                 </ui:VisualElement>
                 <ui:VisualElement class="product">
-                    <ui:Label text="Motor W22" class="product-title"/>
-                    <ui:Label text="Indução trifásica" class="subtitle"/>
+                    <ui:Button name="motor-selector" text="WEG W22" tooltip="Selecionar motor" class="product-title product-selector"/>
+                    <ui:Label name="motor-category" text="Indução trifásica" class="subtitle"/>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="mode">
@@ -28,7 +28,7 @@
                     <ui:Label text="Componentes" class="section-title left-title"/>
                     <ui:Button name="collapse" text="‹" tooltip="Recolher componentes" class="icon-button"/>
                 </ui:VisualElement>
-                <ui:ScrollView class="left-body" vertical-scroller-visibility="Auto">
+                <ui:ScrollView name="components-scroll" class="left-body" vertical-scroller-visibility="Auto">
                     <ui:VisualElement name="component-list"/>
                 </ui:ScrollView>
             </ui:VisualElement>
@@ -39,10 +39,10 @@
                 <ui:Label text="Informações do componente" class="section-title"/>
                 <ui:ScrollView class="information-scroll" vertical-scroller-visibility="Auto">
                     <ui:VisualElement name="intro" class="intro">
-                        <ui:Label text="Por dentro do W22" class="topic wrap"/>
-                        <ui:Label text="Explore como um motor de indução trifásico transforma energia elétrica em movimento." class="body wrap"/>
+                        <ui:Label name="intro-title" text="Por dentro do W22" class="topic wrap"/>
+                        <ui:Label name="intro-description" text="Explore como um motor de indução trifásico transforma energia elétrica em movimento." class="body wrap"/>
                         <ui:Label text="Selecione uma peça no modelo ou na lista. Use a desmontagem ou o raio-X para ver os componentes internos." class="body wrap"/>
-                        <ui:Label text="Modelo didático inspirado na linha W22." class="note wrap"/>
+                        <ui:Label name="intro-note" text="Modelo didático inspirado na linha W22." class="note wrap"/>
                     </ui:VisualElement>
                     <ui:VisualElement name="details" class="details">
                         <ui:Label name="part-name" class="topic wrap"/>

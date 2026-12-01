@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c387e7e8f68de2438a66ede009c7731, type: 3}
+  m_Name: rotor
+  m_EditorClassIdentifier: WegInside.Runtime::WegInside.MotorPartData
+  id: rotor
+  group: Rotor
+  title: Rotor de gaiola
+  category: "Sistema eletromagn\xE9tico"
+  description: "Conjunto girante com n\xFAcleo de a\xE7o e gaiola condutora do W60 IC611. As barras est\xE3o real\xE7adas para inspe\xE7\xE3o."
+  function: "Converte a intera\xE7\xE3o entre correntes induzidas e campo magn\xE9tico em torque."
+  importance: "Entrega ao eixo a pot\xEAncia mec\xE2nica do motor."

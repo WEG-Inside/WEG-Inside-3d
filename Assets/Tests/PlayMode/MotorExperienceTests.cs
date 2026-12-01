@@ -226,6 +226,8 @@ namespace WegInside.Tests
 
                 var shaftPosition = Part("shaft").transform.TransformPoint(new Vector3(-2.29f,0,0));
                 Vector2 shaftPoint = orbit.SceneCamera.WorldToScreenPoint(shaftPosition);
+                Assert.That(motor.Pick(orbit.SceneCamera.ScreenPointToRay(shaftPoint)),Is.EqualTo(Part("shaft")));
+                yield return MouseInput(mouse,shaftPoint);
                 yield return MouseInput(mouse,shaftPoint,1);
                 yield return MouseInput(mouse,shaftPoint);
                 Assert.That(motor.Selected,Is.EqualTo(Part("shaft")));

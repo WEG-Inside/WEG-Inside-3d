@@ -10,11 +10,14 @@ namespace WegInside
         [SerializeField] MotorPartData data;
         [SerializeField] Vector3 explosionOffset;
         [SerializeField] bool exterior, rotates;
+        [SerializeField] string isolationOwnerId;
+        [SerializeField] bool translucentWhenIsolated;
         [SerializeField] Transform serviceCover;
         [SerializeField] Vector3 coverTravel = new(.04f,.34f,0);
         Renderer[] renderers;
         Collider[] colliders;
         Material[] originalMaterials;
+        ShadowCastingMode[] originalShadows;
         Vector3 homePosition, coverHome;
         Quaternion homeRotation;
         Bounds spinBounds;
@@ -23,6 +26,7 @@ namespace WegInside
         public MotorPartData Data => data;
         public bool IsExterior => exterior;
         public bool Rotates => rotates;
+        internal bool TranslucentWhenIsolated => translucentWhenIsolated;
         public Vector3 ExplosionOffset => Vector3.ClampMagnitude(explosionOffset,8f);
         public Vector3 HomePosition => homePosition;
         public Quaternion HomeRotation => homeRotation;
@@ -38,17 +42,37 @@ namespace WegInside
 
         public void SetServiceCover(Transform cover) => serviceCover = cover;
 
+        public void ConfigureIsolation(string ownerId, bool translucentShell = false)
+        {
+            isolationOwnerId = ownerId;
+            translucentWhenIsolated = translucentShell;
+        }
+
+        internal bool IsInIsolationOf(MotorPart selected) => selected && (this == selected ||
+            (!string.IsNullOrEmpty(isolationOwnerId) && isolationOwnerId == selected.Data.Id));
+
         public bool Initialize()
         {
+            if (!data || string.IsNullOrWhiteSpace(data.Id) || data.Group == null ||
+                !float.IsFinite(explosionOffset.x) || !float.IsFinite(explosionOffset.y) || !float.IsFinite(explosionOffset.z)) return false;
             homePosition = transform.localPosition;
             homeRotation = transform.localRotation;
             if (serviceCover) coverHome = serviceCover.localPosition;
             renderers = GetComponentsInChildren<Renderer>(true);
             colliders = GetComponentsInChildren<Collider>(true);
             originalMaterials = new Material[renderers.Length];
-            for (int i = 0; i < renderers.Length; i++) originalMaterials[i] = renderers[i].sharedMaterial;
+            originalShadows = new ShadowCastingMode[renderers.Length];
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                originalMaterials[i] = renderers[i].sharedMaterial;
+                originalShadows[i] = renderers[i].shadowCastingMode;
+                if (!originalMaterials[i]) return false;
+                if (renderers[i].TryGetComponent<MeshFilter>(out var filter) && !filter.sharedMesh) return false;
+            }
+            foreach (var collider in colliders)
+                if (collider is MeshCollider mesh && !mesh.sharedMesh) return false;
             if (rotates && renderers.Length > 0) spinBounds = CalculateSpinBounds();
-            return data && renderers.Length > 0 && colliders.Length > 0;
+            return renderers.Length > 0 && colliders.Length > 0;
         }
 
         public Bounds WorldBounds()
@@ -140,7 +164,7 @@ namespace WegInside
                 Material material = applyXRay ? transparent : originalMaterials[i];
                 if (!material) continue;
                 if (renderer.sharedMaterial != material) renderer.sharedMaterial = material;
-                renderer.shadowCastingMode = applyXRay ? ShadowCastingMode.Off : ShadowCastingMode.On;
+                renderer.shadowCastingMode = applyXRay ? ShadowCastingMode.Off : originalShadows[i];
                 properties.Clear();
                 if (applyXRay || selected)
                 {

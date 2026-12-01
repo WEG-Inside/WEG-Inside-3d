@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccc3c2e446dec404f9910300fd3e7a58, type: 3}
+  m_Name: w60_ic611
+  m_EditorClassIdentifier: WegInside.Runtime::WegInside.MotorDefinition
+  id: w60_ic611
+  displayName: WEG W60 IC611
+  productLine: W60 IC611
+  category: "Indu\xE7\xE3o trif\xE1sica \xB7 IC611"
+  description: "Motor de indu\xE7\xE3o modular para compressores, bombas, ventiladores e moinhos. No IC611, o trocador superior transfere calor entre o ar interno recirculado e o ar externo que atravessa os tubos."
+  technicalFeatures: "Configura\xE7\xE3o horizontal IC611 com trocador ar-ar autoacionado, refer\xEAncia dimensional 355G com rolamentos e sensores Pt100."
+  educationalNote: "Modelo did\xE1tico. Os dois fluxos permanecem separados. A anima\xE7\xE3o mostra a rota\xE7\xE3o ilustrativa do conjunto."
+  prefab: {fileID: 4101620862692719688, guid: ceedb0292b6070b44857a253090a51c6, type: 3}
+  placement: {x: 0, y: 1.149, z: 0}
+  homeAngles: {x: 35, y: 23}
+  zoomLimits: {x: 0.35, y: 2.32}
+  explosionTime: 1.78
+  explodedYaw: 22
+  rotationRate: 190
+  xRayOpacity: 0.14
+  rotorOccluders:
+  - stator
+  - windings
+  references:
+  - https://static.weg.net/medias/downloadcenter/haf/hd7/WEG-motores-de-inducao-trifasicos-linha-w60-50038673-catalogo-portugues-br-dc.pdf
+  - https://static.weg.net/medias/downloadcenter/h07/he0/WEG-w60-three-phase-induction-motor-50084225-brochure-english-web.pdf
+  - https://static.weg.net/medias/downloadcenter/h5b/h53/WEG-three-phase-induction-motors-w60-line-squirrel-cage-rotor-horizontal-12868866-manual-english-dc.pdf
+  - https://www.weg.net/institutional/AR/pt/news/produtos-e-solucoes/w60-motor-line-launched-with-extended-power-ratings

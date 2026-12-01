@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c387e7e8f68de2438a66ede009c7731, type: 3}
+  m_Name: front-shield
+  m_EditorClassIdentifier: WegInside.Runtime::WegInside.MotorPartData
+  id: front-shield
+  group: Tampas
+  title: Tampa dianteira aletada
+  category: Estrutura e apoio
+  description: "Tampa do lado acionado com nervuras radiais e regi\xE3o central aletada junto ao mancal."
+  function: "Fecha a carca\xE7a e posiciona o rolamento em rela\xE7\xE3o ao eixo."
+  importance: "As aletas locais favorecem a dissipa\xE7\xE3o de calor nas proximidades do mancal."

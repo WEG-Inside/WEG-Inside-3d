@@ -15,6 +15,7 @@ namespace WegInside
         Label mode, status, progress, transparency, velocity;
         ComponentListController componentList;
         InformationPanelController information;
+        MotorSelector selector;
         MotorPart lastSelected;
         bool panelOpen = true, initialized, selectionRendered;
 
@@ -36,7 +37,7 @@ namespace WegInside
         {
             if (root?.panel == null) return false;
             var panelPosition = RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(screen.x,Screen.height-screen.y));
-            return !viewport.worldBound.Contains(panelPosition);
+            return !viewport.worldBound.Contains(panelPosition) || (selector?.Contains(panelPosition) ?? false);
         }
 
         void Start()
@@ -77,8 +78,12 @@ namespace WegInside
             progress = root.Q<Label>("progress");
             transparency = root.Q<Label>("transparency");
             velocity = root.Q<Label>("velocity");
-            componentList = new ComponentListController(root.Q("component-list"),motor);
             information = new InformationPanelController(root,motor);
+            if (motor.Catalog && motor.Catalog.Catalog)
+            {
+                selector = new MotorSelector(root,motor.Catalog);
+                motor.Catalog.MotorChanged += RebuildMotor;
+            }
             collapse.clicked += TogglePanel;
             explode.clicked += () => motor.SetSeparation(1);
             assemble.clicked += () => motor.SetSeparation(0);
@@ -93,12 +98,27 @@ namespace WegInside
             exposeRotor.RegisterValueChangedCallback(change => motor.SetExposeRotor(change.newValue));
             motor.Changed += Render;
             initialized = true;
-            Render();
+            RebuildMotor();
         }
 
         void OnDestroy()
         {
             if (motor) motor.Changed -= Render;
+            if (motor && motor.Catalog) motor.Catalog.MotorChanged -= RebuildMotor;
+            componentList?.Dispose();
+            selector?.Dispose();
+        }
+
+        void RebuildMotor()
+        {
+            componentList?.Dispose();
+            componentList = new ComponentListController(root.Q("component-list"),motor);
+            root.Q<ScrollView>("components-scroll").scrollOffset = Vector2.zero;
+            selectionRendered = false;
+            lastSelected = null;
+            information.ShowMotor(motor.Catalog ? motor.Catalog.ActiveDefinition : null);
+            selector?.Render();
+            Render();
         }
 
         void TogglePanel() => SetPanel(!panelOpen);

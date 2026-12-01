@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6840cdd5cac43f448aba4f017a7641ab, type: 3}
+  m_Name: MotorCatalog
+  m_EditorClassIdentifier: WegInside.Runtime::WegInside.MotorCatalog
+  motors:
+  - {fileID: 11400000, guid: b8ad74830091b0f4e8d747e56efd856e, type: 2}
+  - {fileID: 11400000, guid: 825b9cfad3c274045b83f56a1aa8feec, type: 2}
+  - {fileID: 11400000, guid: 6eab42ed33616e8468eee171b92d9dc1, type: 2}
+  defaultId: w22

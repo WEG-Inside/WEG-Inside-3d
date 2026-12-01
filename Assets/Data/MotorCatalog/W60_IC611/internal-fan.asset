@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c387e7e8f68de2438a66ede009c7731, type: 3}
+  m_Name: internal-fan
+  m_EditorClassIdentifier: WegInside.Runtime::WegInside.MotorPartData
+  id: internal-fan
+  group: "Ventila\xE7\xE3o"
+  title: Ventilador interno
+  category: "Refrigera\xE7\xE3o IC611"
+  description: Ventilador interno no lado acionado, apresentado no conjunto W60 IC611 da WEG.
+  function: Move o ar dentro do motor fechado entre o estator, o rotor e o trocador.
+  importance: "Transfere o calor das partes internas para o m\xF3dulo superior por recircula\xE7\xE3o."

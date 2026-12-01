@@ -14,7 +14,7 @@ namespace WegInside
         [SerializeField, Range(.02f,.3f)] float smoothing = .11f;
         [SerializeField, Range(2,14)] float dragThreshold = 5f;
         [SerializeField] Vector2 homeAngles = new(36f,23f);
-        [SerializeField, Range(0,30)] float explodedYawAdjustment = 22;
+        [SerializeField, Range(-30,30)] float explodedYawAdjustment = 22;
         [SerializeField] Vector2 zoomLimits = new(.40f,2.20f);
 
         Camera sceneCamera;
@@ -27,6 +27,14 @@ namespace WegInside
 
         public bool HasFocus => focus;
         public Camera SceneCamera => sceneCamera;
+
+        internal void Configure(MotorDefinition definition)
+        {
+            homeAngles = definition.HomeAngles;
+            zoomLimits = definition.ZoomLimits;
+            explodedYawAdjustment = definition.ExplodedYaw;
+            leftPressed = rightPressed = false;
+        }
 
         void Awake()
         {

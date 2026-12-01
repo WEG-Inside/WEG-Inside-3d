@@ -5,6 +5,7 @@ namespace WegInside
     sealed class InformationPanelController
     {
         readonly VisualElement intro, details;
+        readonly Label introTitle, introDescription, introNote;
         readonly Label name, category, description, function, importance;
         readonly Button isolation, focus;
         MotorPart current;
@@ -13,6 +14,9 @@ namespace WegInside
         public InformationPanelController(VisualElement root, MotorController motor)
         {
             intro = root.Q("intro");
+            introTitle = root.Q<Label>("intro-title");
+            introDescription = root.Q<Label>("intro-description");
+            introNote = root.Q<Label>("intro-note");
             details = root.Q("details");
             name = root.Q<Label>("part-name");
             category = root.Q<Label>("part-category");
@@ -24,6 +28,14 @@ namespace WegInside
             isolation.clicked += motor.ToggleIsolation;
             focus.clicked += motor.FocusSelection;
             root.Q<Button>("clear").clicked += () => motor.Select(null);
+        }
+
+        public void ShowMotor(MotorDefinition definition)
+        {
+            if (!definition) return;
+            introTitle.text = "Por dentro do " + definition.ProductLine;
+            introDescription.text = definition.Description;
+            introNote.text = definition.EducationalNote;
         }
 
         public void Render(MotorPart part, bool isolated)

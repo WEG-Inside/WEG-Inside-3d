@@ -10,7 +10,9 @@ namespace WegInside
         internal void Apply(MotorPart part, MotorPart selected, MotorStateManager state, XRayController xray)
         {
             properties ??= new MaterialPropertyBlock();
-            bool transparent = state.XRay && !state.Isolated && part.IsExterior && xray.SupportsTransparency;
+            bool transparent = xray.SupportsTransparency && (state.Isolated
+                ? part == selected && part.TranslucentWhenIsolated
+                : state.XRay && part.IsExterior);
             part.SetAppearance(xray.TransparentMaterial,transparent,xray.Opacity,highlightMaterial,part == selected,properties);
         }
     }
